@@ -109,6 +109,12 @@ header {
   font-size: 0.86rem;
 }
 
+/* Keep the Enquire button text dark: ".nav-links a" would otherwise override it. */
+.nav-links a.nav-cta {
+  color: #0b1220;
+  background: var(--accent);
+}
+
 .nav-cta:hover {
   filter: brightness(1.1);
 }
@@ -445,4 +451,92 @@ footer > div {
   .hero {
     padding-top: 1.5rem;
   }
+}
+
+/* RESEARCH & TRACKER */
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 640px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  background: var(--bg-alt);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.source-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.prose {
+  max-width: 760px;
+}
+
+.prose li {
+  margin-bottom: 0.45rem;
+}
+
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1.2rem 0;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.timeline li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline .when {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
