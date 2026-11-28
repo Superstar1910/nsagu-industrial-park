@@ -540,3 +540,61 @@ footer > div {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* RESEARCH LIBRARY */
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.chapter-card:hover,
+.chapter-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.chapter-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.2rem 0 0.4rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.chapter-disclosure {
+  max-width: 760px;
+}
+
+@media (max-width: 900px) {
+  .chapter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-card {
+    transition: none;
+  }
+}
