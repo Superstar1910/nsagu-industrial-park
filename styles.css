@@ -598,3 +598,74 @@ footer > div {
     transition: none;
   }
 }
+
+/* PLATFORM & PORTFOLIO */
+
+a.nav-left {
+  color: var(--text);
+}
+
+.nav-title-sub {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.asset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.asset-card:hover,
+.asset-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.asset-name {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.asset-role {
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+}
+
+.read-more {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .asset-grid,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asset-card {
+    transition: none;
+  }
+}

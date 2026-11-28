@@ -67,6 +67,7 @@ module.exports = async (req, res) => {
       email,
       organisation,
       role,
+      asset,
       message,
       source_page,
       phone,
@@ -117,12 +118,21 @@ module.exports = async (req, res) => {
       });
     }
 
+    // Asset of interest – optional; unknown values fall back to the platform
+    const ASSETS = {
+      platform: 'Oakstone Capital Real Assets (platform)',
+      nsagu: 'Nsagu Industrial Park',
+      awip: 'AWIP industrial hubs'
+    };
+    const assetLabel = ASSETS[typeof asset === 'string' ? asset.trim() : ''] || ASSETS.platform;
+
     // Build clean enquiry object
     const enquiry = {
       name: name.trim(),
       email: email.trim(),
       organisation: organisation ? String(organisation).trim() : '',
       role: role.trim(),
+      asset: assetLabel,
       message: message.trim(),
       source_page: source_page.trim(),
       phone: phone ? String(phone).trim() : '',
@@ -131,7 +141,7 @@ module.exports = async (req, res) => {
     };
 
     // Log to Vercel logs
-    console.log('New Nsagu enquiry:', enquiry);
+    console.log('New Oakstone Real Assets enquiry:', enquiry);
 
     // ---- SEND EMAIL TO YOUR GMAIL VIA RESEND ----
     const toAddress = process.env.ENQUIRIES_TO;
@@ -142,11 +152,12 @@ module.exports = async (req, res) => {
         'Email not sent: RESEND_API_KEY or ENQUIRIES_TO not configured.'
       );
     } else {
-      const subject = `New Nsagu Park enquiry – ${enquiry.role} – ${enquiry.name}`;
+      const subject = `New enquiry – ${enquiry.asset} – ${enquiry.role} – ${enquiry.name}`;
 
       const textBody = `
-New Nsagu Industrial Park enquiry
+New Oakstone Capital Real Assets enquiry
 
+Asset: ${enquiry.asset}
 Name: ${enquiry.name}
 Email: ${enquiry.email}
 Organisation: ${enquiry.organisation || '-'}
@@ -161,18 +172,28 @@ ${enquiry.message}
 Received at: ${enquiry.received_at}
       `.trim();
 
+      // Escape visitor-supplied text so it cannot inject markup into the email
+      const esc = (v) =>
+        String(v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
       const htmlBody = `
-        <h2>New Nsagu Industrial Park enquiry</h2>
-        <p><strong>Name:</strong> ${enquiry.name}</p>
-        <p><strong>Email:</strong> ${enquiry.email}</p>
-        <p><strong>Organisation:</strong> ${enquiry.organisation || '-'}</p>
-        <p><strong>Role:</strong> ${enquiry.role}</p>
-        <p><strong>Phone:</strong> ${enquiry.phone || '-'}</p>
-        <p><strong>Source page:</strong> ${enquiry.source_page}</p>
-        <p><strong>UTM source:</strong> ${enquiry.utm_source || '-'}</p>
+        <h2>New Oakstone Capital Real Assets enquiry</h2>
+        <p><strong>Asset:</strong> ${esc(enquiry.asset)}</p>
+        <p><strong>Name:</strong> ${esc(enquiry.name)}</p>
+        <p><strong>Email:</strong> ${esc(enquiry.email)}</p>
+        <p><strong>Organisation:</strong> ${esc(enquiry.organisation || '-')}</p>
+        <p><strong>Role:</strong> ${esc(enquiry.role)}</p>
+        <p><strong>Phone:</strong> ${esc(enquiry.phone || '-')}</p>
+        <p><strong>Source page:</strong> ${esc(enquiry.source_page)}</p>
+        <p><strong>UTM source:</strong> ${esc(enquiry.utm_source || '-')}</p>
         <p><strong>Message:</strong></p>
-        <p>${enquiry.message.replace(/\n/g, '<br />')}</p>
-        <p><em>Received at: ${enquiry.received_at}</em></p>
+        <p>${esc(enquiry.message).replace(/\n/g, '<br />')}</p>
+        <p><em>Received at: ${esc(enquiry.received_at)}</em></p>
       `;
 
       try {
