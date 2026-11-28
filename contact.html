@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Nsagu Industrial Park – Contact</title>
+  <title>Oakstone Capital Real Assets – Contact</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,18 +11,18 @@
 <!-- Navigation -->
 <header>
   <div class="nav">
-    <div class="nav-left">
-      <div class="logo-mark">NI</div>
-      <div class="nav-title">Nsagu Industrial Park</div>
-    </div>
+    <a class="nav-left" href="index.html" aria-label="Oakstone Capital Real Assets home">
+      <div class="logo-mark">OC</div>
+      <div class="nav-title">Oakstone Capital <span class="nav-title-sub">Real Assets</span></div>
+    </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="tenants.html">Tenants</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="tenants.html">Space</a>
       <a href="investors.html">Investors</a>
       <a href="research.html">Research</a>
       <a href="tracker.html">Weekly Tracker</a>
-      <a href="contact.html" class="nav-cta active">Enquire</a>
+      <a href="contact.html" class="nav-cta">Enquire</a>
     </div>
   </div>
 </header>
@@ -37,8 +37,9 @@
         <h1 class="section-heading">Enquire About Space, Investment or Partnership</h1>
 
         <p class="muted">
-          Fill out the form and our team will follow up with availability,
-          lease options, or investment information.
+          Tell us which asset you are interested in and our team will follow up with availability, lease options or
+          investment information. For AWIP hub applications you can also go directly to
+          <a href="https://awiparks.com/">awiparks.com</a>.
         </p>
 
         <p class="muted">
@@ -80,6 +81,22 @@
           </div>
 
           <div class="form-group">
+
+            <label for="asset">Asset of interest</label>
+
+            <select id="asset" name="asset">
+
+              <option value="platform">Oakstone Capital Real Assets (platform)</option>
+
+              <option value="nsagu">Nsagu Industrial Park</option>
+
+              <option value="awip">AWIP industrial hubs</option>
+
+            </select>
+
+          </div>
+
+          <div class="form-group">
             <label for="role">I am interested as a</label>
             <select id="role" name="role" required>
               <option value="tenant">Prospective Tenant</option>
@@ -105,14 +122,21 @@
 
 <footer>
   <div>
-    <span>© Nsagu Industrial Park — A TPL &amp; Oakstone Capital Development</span>
-    <span><a href="contact.html">Contact</a></span>
+    <span>© Oakstone Capital Real Assets — industrial parks platform · Portfolio: Nsagu Industrial Park and AWIP</span>
+    <span><a href="about.html">About</a> · <a href="contact.html">Contact</a></span>
   </div>
 </footer>
 
 <!-- FORM SUBMISSION SCRIPT -->
 <script>
   const form = document.getElementById('enquiry-form');
+
+  // Preselect the asset when arriving from an asset page (contact.html?asset=nsagu)
+  const assetSelect = document.getElementById('asset');
+  const requestedAsset = new URLSearchParams(location.search).get('asset');
+  if (requestedAsset && [...assetSelect.options].some((o) => o.value === requestedAsset)) {
+    assetSelect.value = requestedAsset;
+  }
   const statusEl = document.getElementById('form-status');
 
   form.addEventListener('submit', async (e) => {
@@ -126,6 +150,7 @@
       email: formData.get('email'),
       organisation: formData.get('organisation') || '',
       role: formData.get('role'),
+      asset: formData.get('asset') || 'platform',
       message: formData.get('message'),
       source_page: formData.get('source_page'),
       phone: formData.get('phone') || '',
